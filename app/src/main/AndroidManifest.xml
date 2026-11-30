@@ -7,8 +7,9 @@
     <application android:allowBackup="false" android:label="MonoMemo" android:icon="@drawable/ic_note" android:theme="@style/AppTheme">
         <meta-data android:name="SamsungBasicInteraction" android:value="SEP10"/>
         <receiver android:name=".LockNoteWidget" android:label="@string/lock_widget_name" android:exported="true">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.appwidget.action.APPWIDGET_UPDATE_OPTIONS"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/lock_widget_info"/>
+            <meta-data android:name="widgetStyle" android:value="complication"/>
         </receiver>
         <service android:name=".UpdateJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
         <provider android:name=".UpdateProvider" android:authorities="org.monomemo.app.updates" android:exported="false" android:grantUriPermissions="true"/>
@@ -16,10 +17,10 @@
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
         </activity>
         <activity android:name=".AmbientActivity" android:exported="false" />
-        <receiver android:name=".NoteWidget" android:exported="true">
+        <receiver android:name=".NoteWidget" android:label="@string/legacy_widget_name" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/>
         </receiver>
-        <receiver android:name=".BootReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter></receiver>
+        <receiver android:name=".BootReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter></receiver>
     </application>
 </manifest>

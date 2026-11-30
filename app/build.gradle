@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
     namespace 'org.monomemo.app'
     compileSdk 35
-    defaultConfig { applicationId 'org.monomemo.app'; minSdk 26; targetSdk 35; versionCode 2; versionName '0.2.0' }
+    defaultConfig { applicationId 'org.monomemo.app'; minSdk 26; targetSdk 35; versionCode 3; versionName '0.2.1' }
     if (System.getenv('MONOMEMO_KEYSTORE') != null && file(System.getenv('MONOMEMO_KEYSTORE')).exists()) {
         signingConfigs { debug { storeFile file(System.getenv('MONOMEMO_KEYSTORE')); storePassword System.getenv('MONOMEMO_STORE_PASSWORD'); keyAlias System.getenv('MONOMEMO_KEY_ALIAS'); keyPassword System.getenv('MONOMEMO_KEY_PASSWORD') } }
     }

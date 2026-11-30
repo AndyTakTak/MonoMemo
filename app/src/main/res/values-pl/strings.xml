@@ -1,7 +1,7 @@
 <resources>
 <string name="hint">O czym chcesz pamiętać?</string><string name="saved">Zapisano lokalnie</string><string name="pin">Pokaż notatkę w powiadomieniach</string><string name="privacy">Treść może być widoczna dla każdego na ekranie blokady. Widoczność na AOD zależy od telefonu.</string><string name="widget">Dodaj widżet na ekran główny</string><string name="ambient">Otwórz tryb ambient</string><string name="clear">Wyczyść notatkę</string><string name="clear_confirm">Wyczyścić notatkę?</string><string name="cancel">Anuluj</string><string name="empty">Brak notatki</string><string name="channel">Przypięta notatka</string><string name="ambient_info">Tryb eksperymentalny: utrzymuje włączony ekran z niską jasnością. To nie systemowe AOD. Przycisk zasilania kończy wyświetlanie.</string><string name="widget_unavailable">Dodaj widżet ręcznie z menu widżetów ekranu głównego lub blokady.</string><string name="permission_denied">Powiadomienia są wyłączone. Włącz je w ustawieniach systemowych.</string><string name="settings">Ustawienia powiadomień</string><string name="exit">Wyjdź</string><string name="widget_added">Potwierdź dodanie widżetu.</string>
 <string name="lock_widget_name">MonoMemo - ekran blokady / AOD</string>
-<string name="lock_help">Edytuj ekran blokady Samsunga i poszukaj MonoMemo w widżetach. Jeśli go nie ma, użyj Good Lock > LockStar i dodaj widżet. Natywne AOD zależy od wersji One UI i LockStar. Treść notatki będzie publicznie widoczna.</string>
+<string name="lock_help">Na Galaxy A52 otwórz Good Lock > LockStar i dodaj MonoMemo - LockStar / główny. Widżet blokady / AOD jest eksperymentalny. Usuń i dodaj widżet ponownie po aktualizacji. Natywne AOD zależy od wersji One UI i LockStar. Treść notatki będzie publicznie widoczna.</string>
 <string name="settings_open">Otwórz ustawienia</string>
 <string name="auto_updates">Automatyczne sprawdzanie i pobieranie aktualizacji przez Wi-Fi</string>
 <string name="check_update">Sprawdź aktualizacje</string>
@@ -13,4 +13,7 @@
 <string name="signature_error">Aktualizacja ma inny klucz podpisu. Android nie zainstaluje jej na tej wersji.</string>
 <string name="update_permission">Zezwól na instalowanie z tej aplikacji, a następnie wróć do instalacji.</string>
 <string name="checking">Sprawdzanie GitHub Releases…</string>
+<string name="legacy_widget_name">MonoMemo - LockStar / główny</string>
+<string name="refresh_widgets">Odśwież widżety / diagnostyka</string>
+<string name="widget_counts">Zwykłe widżety: %1$d\nWidżety blokady / AOD: %2$d\nZapisane znaki: %3$d</string>
 </resources>

@@ -47,8 +47,15 @@ public class MainActivity extends Activity {
         action(root,R.string.settings,v -> startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName())));
         action(root,R.string.widget,v -> { AppWidgetManager m = AppWidgetManager.getInstance(this); boolean requested = m.isRequestPinAppWidgetSupported() && m.requestPinAppWidget(new ComponentName(this,NoteWidget.class),null,null); Toast.makeText(this, requested ? R.string.widget_added : R.string.widget_unavailable,Toast.LENGTH_LONG).show(); });
         action(root,R.string.lock_widget_name,v -> new AlertDialog.Builder(this).setMessage(R.string.lock_help).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.settings_open,(d,w)->{
-            Intent i=new Intent("android.settings.LOCK_SCREEN_SETTINGS"); try{startActivity(i);}catch(ActivityNotFoundException e){startActivity(new Intent(Settings.ACTION_SETTINGS));}
+            Intent i=new Intent("android.settings.LOCK_SCREEN_SETTINGS"); try{startActivity(i);}catch(ActivityNotFoundException|SecurityException e){startActivity(new Intent(Settings.ACTION_SETTINGS));}
         }).show());
+        action(root,R.string.refresh_widgets,v->{
+            Note.refresh(this);
+            AppWidgetManager m=AppWidgetManager.getInstance(this);
+            int normal=m.getAppWidgetIds(new ComponentName(this,NoteWidget.class)).length;
+            int lock=m.getAppWidgetIds(new ComponentName(this,LockNoteWidget.class)).length;
+            new AlertDialog.Builder(this).setTitle(R.string.refresh_widgets).setMessage(getString(R.string.widget_counts,normal,lock,Note.text(this).length())).setPositiveButton(android.R.string.ok,null).show();
+        });
         Switch auto=new Switch(this); auto.setText(R.string.auto_updates); auto.setChecked(UpdateJob.enabled(this)); root.addView(auto);
         auto.setOnCheckedChangeListener((b,checked)->UpdateJob.setEnabled(this,checked));
         action(root,R.string.check_update,v->Updates.manual(this));

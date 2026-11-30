@@ -1,7 +1,7 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
 android:minWidth="110dp" android:minHeight="48dp" android:minResizeWidth="56dp" android:minResizeHeight="40dp"
 android:initialLayout="@layout/lock_widget" android:initialKeyguardLayout="@layout/lock_widget" android:previewLayout="@layout/lock_widget"
-android:widgetCategory="keyguard" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="0"
-app:targetHost="lockAndAod" app:widgetStyle="colorful|monotone" app:lockWidgetSize="tiny|small" app:monotoneWidgetSize="tiny|small"
+android:widgetCategory="home_screen|keyguard" android:targetCellWidth="2" android:targetCellHeight="1" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="0"
+app:targetHost="lockAndAod" app:widgetStyle="monotone" app:widgetSize="small" app:lockWidgetSize="small" app:monotoneWidgetSize="small"
 app:initialLayoutTiny="@layout/lock_widget" app:previewLayoutTiny="@layout/lock_widget"
-app:monotoneInitialLayoutTiny="@layout/lock_widget" app:monotonePreviewLayoutTiny="@layout/lock_widget"/>
+app:monotoneInitialLayoutTiny="@layout/lock_widget" app:monotonePreviewLayoutTiny="@layout/lock_widget" app:initialLayoutSmall="@layout/lock_widget" app:previewLayoutSmall="@layout/lock_widget" app:monotoneInitialLayoutSmall="@layout/lock_widget" app:monotonePreviewLayoutSmall="@layout/lock_widget"/>

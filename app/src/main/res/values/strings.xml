@@ -1,7 +1,7 @@
 <resources>
 <string name="hint">What do you need to remember?</string><string name="saved">Saved locally</string><string name="pin">Show note in notifications</string><string name="privacy">Note text may be visible to anyone on the lock screen. AOD visibility depends on your phone.</string><string name="widget">Add home screen widget</string><string name="ambient">Open ambient display</string><string name="clear">Clear note</string><string name="clear_confirm">Clear this note?</string><string name="cancel">Cancel</string><string name="empty">No note yet</string><string name="channel">Pinned note</string><string name="ambient_info">Experimental: keeps your screen on at low brightness. Not system AOD. Power button exits.</string><string name="widget_unavailable">Add the widget manually from your launcher or lock screen widget picker.</string><string name="permission_denied">Notifications are disabled. Enable them in system settings.</string><string name="settings">Notification settings</string><string name="exit">Exit</string><string name="widget_added">Confirm the widget in your launcher.</string>
 <string name="lock_widget_name">MonoMemo - Lock screen / AOD</string>
-<string name="lock_help">Edit your Samsung lock screen and look for MonoMemo under Widgets. If absent, use Good Lock > LockStar and add the widget there. Native AOD support depends on One UI and LockStar. Your note will be publicly visible.</string>
+<string name="lock_help">On Galaxy A52 use Good Lock > LockStar and add MonoMemo - LockStar / home. The lock/AOD widget is experimental. Remove and re-add the widget after updating. Native AOD support depends on One UI and LockStar. Your note will be publicly visible.</string>
 <string name="settings_open">Open settings</string>
 <string name="auto_updates">Automatically check and download updates over Wi-Fi</string>
 <string name="check_update">Check for updates</string>
@@ -13,4 +13,7 @@
 <string name="signature_error">Update signing key differs. Android cannot install it over this version.</string>
 <string name="update_permission">Allow installation from this app, then return to install.</string>
 <string name="checking">Checking GitHub Releases…</string>
+<string name="legacy_widget_name">MonoMemo - LockStar / home</string>
+<string name="refresh_widgets">Refresh widgets / diagnostics</string>
+<string name="widget_counts">Standard widgets: %1$d\nLock / AOD widgets: %2$d\nSaved characters: %3$d</string>
 </resources>

@@ -16,6 +16,7 @@ public class LockNoteWidget extends AppWidgetProvider {
             m.updateAppWidget(id,v);
         }
     }
+    @Override public void onEnabled(Context c){refresh(c);}
     @Override public void onUpdate(Context c,AppWidgetManager m,int[] ids){update(c,m,ids);}
     @Override public void onAppWidgetOptionsChanged(Context c,AppWidgetManager m,int id,android.os.Bundle options){update(c,m,new int[]{id});}
 }

@@ -16,5 +16,7 @@ public class NoteWidget extends AppWidgetProvider {
             manager.updateAppWidget(id, v);
         }
     }
+    @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager manager,int id,android.os.Bundle options){ update(c,manager,new int[]{id}); }
+    @Override public void onEnabled(Context c){ refresh(c); }
     @Override public void onUpdate(Context c, AppWidgetManager manager, int[] ids) { update(c, manager, ids); }
 }
