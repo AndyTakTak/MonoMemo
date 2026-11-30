@@ -18,6 +18,22 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Configure persistent signing key if supplied
+        if: github.event_name != 'pull_request'
+        env:
+          KEY_B64: ${{ secrets.MONOMEMO_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.MONOMEMO_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.MONOMEMO_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.MONOMEMO_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEY_B64" ]; then
+            printf '%s' "$KEY_B64" | base64 -d > "$RUNNER_TEMP/monomemo.jks"
+            chmod 600 "$RUNNER_TEMP/monomemo.jks"
+            echo "MONOMEMO_KEYSTORE=$RUNNER_TEMP/monomemo.jks" >> "$GITHUB_ENV"
+            echo "MONOMEMO_STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "MONOMEMO_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "MONOMEMO_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+          fi
       - run: gradle --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
@@ -25,3 +41,23 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
       - run: gradle --no-daemon :app:lintDebug
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: MonoMemo-debug
+      - name: Publish new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle)
+          test -n "$VERSION"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then exit 0; fi
+          cp app-debug.apk MonoMemo.apk
+          gh release create "v$VERSION" MonoMemo.apk --target "$GITHUB_SHA" --title "MonoMemo $VERSION" --generate-notes

@@ -1,3 +1,16 @@
 <resources>
 <string name="hint">O czym chcesz pamiętać?</string><string name="saved">Zapisano lokalnie</string><string name="pin">Pokaż notatkę w powiadomieniach</string><string name="privacy">Treść może być widoczna dla każdego na ekranie blokady. Widoczność na AOD zależy od telefonu.</string><string name="widget">Dodaj widżet na ekran główny</string><string name="ambient">Otwórz tryb ambient</string><string name="clear">Wyczyść notatkę</string><string name="clear_confirm">Wyczyścić notatkę?</string><string name="cancel">Anuluj</string><string name="empty">Brak notatki</string><string name="channel">Przypięta notatka</string><string name="ambient_info">Tryb eksperymentalny: utrzymuje włączony ekran z niską jasnością. To nie systemowe AOD. Przycisk zasilania kończy wyświetlanie.</string><string name="widget_unavailable">Dodaj widżet ręcznie z menu widżetów ekranu głównego lub blokady.</string><string name="permission_denied">Powiadomienia są wyłączone. Włącz je w ustawieniach systemowych.</string><string name="settings">Ustawienia powiadomień</string><string name="exit">Wyjdź</string><string name="widget_added">Potwierdź dodanie widżetu.</string>
+<string name="lock_widget_name">MonoMemo - ekran blokady / AOD</string>
+<string name="lock_help">Edytuj ekran blokady Samsunga i poszukaj MonoMemo w widżetach. Jeśli go nie ma, użyj Good Lock > LockStar i dodaj widżet. Natywne AOD zależy od wersji One UI i LockStar. Treść notatki będzie publicznie widoczna.</string>
+<string name="settings_open">Otwórz ustawienia</string>
+<string name="auto_updates">Automatyczne sprawdzanie i pobieranie aktualizacji przez Wi-Fi</string>
+<string name="check_update">Sprawdź aktualizacje</string>
+<string name="update_ready">Aktualizacja MonoMemo gotowa</string>
+<string name="update_install">Zainstaluj aktualizację</string>
+<string name="update_message">Zweryfikowana aktualizacja jest gotowa. Android poprosi o potwierdzenie instalacji.</string>
+<string name="up_to_date">Nie znaleziono nowszej wersji.</string>
+<string name="update_error">Nie udało się pobrać lub zweryfikować aktualizacji.</string>
+<string name="signature_error">Aktualizacja ma inny klucz podpisu. Android nie zainstaluje jej na tej wersji.</string>
+<string name="update_permission">Zezwól na instalowanie z tej aplikacji, a następnie wróć do instalacji.</string>
+<string name="checking">Sprawdzanie GitHub Releases…</string>
 </resources>

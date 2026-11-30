@@ -33,5 +33,5 @@ final class Note {
                 .setOnlyAlertOnce(true).setShowWhen(false).setContentIntent(editor(c)).build();
         try { nm.notify(ID, n); } catch (SecurityException ignored) { }
     }
-    static void refresh(Context c) { publish(c); NoteWidget.refresh(c); }
+    static void refresh(Context c) { publish(c); NoteWidget.refresh(c); LockNoteWidget.refresh(c); }
 }

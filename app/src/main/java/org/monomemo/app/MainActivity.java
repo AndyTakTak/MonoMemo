@@ -46,11 +46,17 @@ public class MainActivity extends Activity {
         TextView privacy = label(getString(R.string.privacy), 13, 0xffaaaaaa); privacy.setPadding(0,dp(8),0,dp(12)); root.addView(privacy);
         action(root,R.string.settings,v -> startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName())));
         action(root,R.string.widget,v -> { AppWidgetManager m = AppWidgetManager.getInstance(this); boolean requested = m.isRequestPinAppWidgetSupported() && m.requestPinAppWidget(new ComponentName(this,NoteWidget.class),null,null); Toast.makeText(this, requested ? R.string.widget_added : R.string.widget_unavailable,Toast.LENGTH_LONG).show(); });
+        action(root,R.string.lock_widget_name,v -> new AlertDialog.Builder(this).setMessage(R.string.lock_help).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.settings_open,(d,w)->{
+            Intent i=new Intent("android.settings.LOCK_SCREEN_SETTINGS"); try{startActivity(i);}catch(ActivityNotFoundException e){startActivity(new Intent(Settings.ACTION_SETTINGS));}
+        }).show());
+        Switch auto=new Switch(this); auto.setText(R.string.auto_updates); auto.setChecked(UpdateJob.enabled(this)); root.addView(auto);
+        auto.setOnCheckedChangeListener((b,checked)->UpdateJob.setEnabled(this,checked));
+        action(root,R.string.check_update,v->Updates.manual(this));
         action(root,R.string.ambient,v -> new AlertDialog.Builder(this).setMessage(R.string.ambient_info).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.ambient,(d,w)->startActivity(new Intent(this,AmbientActivity.class))).show());
         action(root,R.string.clear,v -> new AlertDialog.Builder(this).setMessage(R.string.clear_confirm).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.clear,(d,w)->{editor.setText(""); Note.refresh(this);}).show());
         root.setFocusableInTouchMode(true); root.requestFocus(); setContentView(scroll);
     }
     @Override public void onRequestPermissionsResult(int r,String[] p,int[] g) { super.onRequestPermissionsResult(r,p,g); if(r==7) { if(!Note.allowed(this)) { pin.setChecked(false); Toast.makeText(this,R.string.permission_denied,Toast.LENGTH_LONG).show(); } Note.refresh(this); } }
-    @Override protected void onResume() { super.onResume(); Note.refresh(this); }
+    @Override protected void onResume() { super.onResume(); Note.refresh(this); UpdateJob.schedule(this); Updates.promptIfReady(this); }
     @Override protected void onPause() { handler.removeCallbacks(refresh); Note.refresh(this); super.onPause(); }
 }

@@ -1,0 +1,3 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/lock_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent" android:paddingStart="6dp" android:paddingEnd="6dp">
+<TextView android:id="@+id/lock_text" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="@string/empty" android:textColor="@android:color/white" android:textSize="14sp" android:includeFontPadding="false" android:maxLines="3" android:ellipsize="end"/>
+</FrameLayout>
